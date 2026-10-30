@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDAL — Educación y Altas Capacidades</title>
+    
+    <!-- Google Fonts: Montserrat (Headers & Logo) + Open Sans (Body Copy) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#faf8f5',
+                        slateDark: '#3a5a40',
+                        slateText: '#2d3142',
+                        slateBlue: '#5b8fb9',
+                        yellowButter: '#ffd166',
+                        mintGreen: '#8edcc5',
+                        lavenderSoft: '#d5b5f0',
+                    },
+                    fontFamily: {
+                        montserrat: ['Montserrat', 'sans-serif'],
+                        openSans: ['Open Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft-pill': '0 10px 25px -5px rgba(91, 143, 185, 0.18)',
+                        'card-hover': '0 18px 30px -10px rgba(58, 90, 64, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #faf8f5;
+            color: #2d3142;
+            font-family: 'Open Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Glassmorphic Navigation Bar */
+        .glass-nav {
+            background: rgba(250, 248, 245, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Subtle Wave Floating Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-mintGreen selection:text-slateDark">
+
+    <!-- Toast Notification Box -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-32 opacity-0 transition-all duration-300 ease-out bg-slateDark text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 border border-mintGreen/40">
+        <i class="fa-solid fa-circle-check text-mintGreen text-xl"></i>
+        <span id="toast-message" class="text-sm font-medium">¡Operación realizada con éxito!</span>
+    </div>
+
+    <!-- HEADER / NAVIGATION (Uso exclusivo de Recurso 3.png) -->
+    <header class="fixed top-0 left-0 w-full z-40 glass-nav border-b border-slateBlue/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo Institucional Completo: Recurso 3.png -->
+            <a href="#" class="flex items-center group focus:outline-none" aria-label="EDAL Inicio">
+                <img src="Recurso 3.png" alt="EDAL - Educación y Altas Capacidades" class="h-12 sm:h-14 max-h-[55px] w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 font-heading font-semibold text-sm text-slateText">
+                <a href="#home" class="hover:text-slateBlue transition-colors py-1 border-b-2 border-transparent hover:border-slateBlue">Home</a>
+                <a href="#quienes-somos" class="hover:text-slateBlue transition-colors py-1 border-b-2 border-transparent hover:border-slateBlue">¿Quiénes Somos?</a>
+                <a href="#capacitaciones" class="hover:text-slateBlue transition-colors py-1 border-b-2 border-transparent hover:border-slateBlue">Capacitaciones</a>
+                <a href="#contacto" class="hover:text-slateBlue transition-colors py-1 border-b-2 border-transparent hover:border-slateBlue">Contacto</a>
+            </nav>
+
+            <!-- Action Button Desktop -->
+            <div class="hidden md:flex items-center">
+                <a href="#capacitaciones" class="bg-yellowButter text-slateDark font-heading font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full shadow-sm hover:shadow-md hover:bg-yellow-300 transition-all transform hover:-translate-y-0.5">
+                    Próximas Capacitaciones
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-slateDark hover:bg-yellowButter/20 focus:outline-none" aria-label="Abrir Menú">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-slateBlue/10 px-6 py-6 space-y-4 font-heading font-medium text-slateText shadow-xl">
+            <a href="#home" class="mobile-link block py-2 text-lg hover:text-slateBlue">Home</a>
+            <a href="#quienes-somos" class="mobile-link block py-2 text-lg hover:text-slateBlue">¿Quiénes Somos?</a>
+            <a href="#capacitaciones" class="mobile-link block py-2 text-lg hover:text-slateBlue">Capacitaciones</a>
+            <a href="#contacto" class="mobile-link block py-2 text-lg hover:text-slateBlue">Contacto</a>
+            <div class="pt-2">
+                <a href="#capacitaciones" class="mobile-link block text-center bg-yellowButter text-slateDark font-bold py-3 rounded-full uppercase text-xs tracking-wider">
+                    Ver Capacitaciones
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow pt-20">
+
+        <!-- HERO SECTION -->
+        <section id="home" class="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-32">
+            <!-- Organic Background Shapes -->
+            <div class="absolute top-0 right-0 w-full md:w-2/3 h-full opacity-35 pointer-events-none z-0">
+                <svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover">
+                    <path d="M450 100 C600 50, 750 200, 800 350 C850 500, 700 600, 550 580 C400 560, 300 450, 350 300 C400 150, 300 150, 450 100 Z" fill="#ffd166" opacity="0.35"/>
+                    <path d="M100 400 C200 300, 400 450, 550 400 C700 350, 750 550, 600 600 C450 650, 250 550, 100 600 C-50 650, -100 500, 100 400 Z" fill="#d5b5f0" opacity="0.25"/>
+                    <path d="M-50 150 C100 100, 250 250, 200 400 C150 550, -50 500, -100 350 C-150 200, -200 200, -50 150 Z" fill="#8edcc5" opacity="0.3"/>
+                </svg>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Hero Text Content -->
+                    <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                        
+                        <!-- Main Eslogan de Marca -->
+                        <h1 class="font-heading font-black text-4xl sm:text-5xl lg:text-6xl text-slateBlue uppercase tracking-tight leading-none">
+                            MIRADAS QUE ENTIENDEN,<br class="hidden sm:inline"/>
+                            AULAS QUE POTENCIAN
+                        </h1>
+
+                        <!-- Texto Descriptivo -->
+                        <p class="text-base sm:text-lg text-slateText/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Brindamos herramientas pedagógicas y acompañamiento profesional a docentes e instituciones en Posadas y Misiones. Comprendemos la neurodiversidad, las conductas y las intensidades del desarrollo infantil en altas capacidades.
+                        </p>
+
+                        <!-- Botones Redondeados Pastel -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                            <!-- Button 1: Saber Más (Verde Menta) -->
+                            <a href="#quienes-somos" class="bg-mintGreen text-slateDark font-heading font-bold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-soft-pill hover:shadow-lg hover:brightness-105 transform hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                                <span>Saber Más</span>
+                                <i class="fa-solid fa-arrow-down text-xs"></i>
+                            </a>
+
+                            <!-- Button 2: Próximas Capacitaciones (Amarillo Mantequilla) -->
+                            <a href="#capacitaciones" class="bg-yellowButter text-slateDark font-heading font-bold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-soft-pill hover:shadow-lg hover:bg-yellow-300 transform hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                                <span>Próximas Capacitaciones</span>
+                                <i class="fa-solid fa-graduation-cap text-sm"></i>
+                            </a>
+                        </div>
+
+                        <!-- Highlight Checkmarks -->
+                        <div class="pt-6 border-t border-slateBlue/15 flex flex-wrap justify-center lg:justify-start gap-6 text-xs sm:text-sm font-semibold text-slateDark">
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-mintGreen text-base"></i>
+                                Formación Docente
+                            </span>
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-mintGreen text-base"></i>
+                                Acompañamiento Escolar
+                            </span>
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-mintGreen text-base"></i>
+                                Posadas, Misiones
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Hero Vector Illustration -->
+                    <div class="lg:col-span-5 relative flex justify-center">
+                        <div class="w-full max-w-md lg:max-w-none relative animate-float">
+                            <div class="absolute -inset-4 bg-yellowButter/30 rounded-full blur-2xl z-0"></div>
+                            
+                            <svg class="w-full h-auto relative z-10 drop-shadow-lg" viewBox="0 0 500 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="250" cy="380" rx="210" ry="24" fill="#ffd166" opacity="0.45"/>
+
+                                <!-- Docente -->
+                                <g id="docente">
+                                    <path d="M350 210 L375 360 L325 360 Z" fill="#5b8fb9"/>
+                                    <rect x="338" y="360" width="8" height="25" rx="4" fill="#3a5a40"/>
+                                    <rect x="354" y="360" width="8" height="25" rx="4" fill="#3a5a40"/>
+                                    <circle cx="350" cy="155" r="22" fill="#ffe0bd"/>
+                                    <path d="M330 150 C325 120, 375 120, 370 150 C375 170, 375 190, 365 200 C350 205, 330 180, 330 150 Z" fill="#fde0c6"/>
+                                    <path d="M335 220 L305 240 M365 220 L385 250" stroke="#ffe0bd" stroke-width="10" stroke-linecap="round"/>
+                                    <rect x="380" y="235" width="22" height="30" rx="3" fill="#8edcc5" transform="rotate(12 380 235)"/>
+                                </g>
+
+                                <!-- Alumnos -->
+                                <g id="nino-1">
+                                    <circle cx="120" cy="270" r="18" fill="#ffe0bd"/>
+                                    <path d="M105 265 C100 240, 140 240, 135 265 Z" fill="#3a5a40"/>
+                                    <path d="M100 310 C100 290, 140 290, 140 310 L145 350 L95 350 Z" fill="#8edcc5"/>
+                                    <circle cx="110" cy="360" r="7" fill="#2d3142"/>
+                                    <circle cx="130" cy="360" r="7" fill="#2d3142"/>
+                                </g>
+
+                                <g id="nino-2">
+                                    <circle cx="190" cy="280" r="16" fill="#ffe0bd"/>
+                                    <path d="M178 275 C175 250, 205 250, 202 275 Z" fill="#d5b5f0"/>
+                                    <path d="M175 320 C175 300, 205 300, 205 320 L210 355 L170 355 Z" fill="#ffd166"/>
+                                    <circle cx="180" cy="362" r="6" fill="#3a5a40"/>
+                                    <circle cx="200" cy="362" r="6" fill="#3a5a40"/>
+                                </g>
+
+                                <g id="nino-3">
+                                    <circle cx="260" cy="290" r="17" fill="#ffe0bd"/>
+                                    <path d="M248 285 C240 260, 275 260, 272 285 Z" fill="#5b8fb9"/>
+                                    <path d="M245 325 C245 305, 275 305, 275 325 L280 358 L240 358 Z" fill="#8edcc5"/>
+                                    <circle cx="250" cy="364" r="6.5" fill="#2d3142"/>
+                                    <circle cx="270" cy="364" r="6.5" fill="#2d3142"/>
+                                </g>
+
+                                <!-- Sparkles -->
+                                <g id="sparkles">
+                                    <path d="M220 180 L224 190 L234 194 L224 198 L220 208 L216 198 L206 194 L216 190 Z" fill="#ffd166"/>
+                                    <path d="M150 160 L153 168 L161 171 L153 174 L150 182 L147 174 L139 171 L147 168 Z" fill="#d5b5f0"/>
+                                    <path d="M280 140 L282 146 L288 148 L282 150 L280 156 L278 150 L272 148 L278 146 Z" fill="#8edcc5"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: ¿QUIÉNES SOMOS? -->
+        <section id="quienes-somos" class="py-20 bg-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-bold font-heading tracking-widest text-slateBlue uppercase bg-slateBlue/10 px-4 py-1.5 rounded-full inline-block mb-3">
+                        Nuestra Identidad
+                    </span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slateDark">
+                        ¿Quiénes Somos?
+                    </h2>
+                    <div class="w-16 h-1 bg-yellowButter mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                    <!-- Text Presentation -->
+                    <div class="space-y-6 text-slateText leading-relaxed">
+                        <p class="text-lg font-medium text-slateDark">
+                            <strong class="text-slateBlue">EDAL (Educación y Altas Capacidades)</strong> es una organización nacida en Posadas, Misiones, dedicada a la formación, capacitación y asesoramiento pedagógico integral.
+                        </p>
+                        <p>
+                            Nacemos de la necesidad de tender puentes entre la neurodiversidad y la realidad cotidiana del aula, brindando herramientas concretas para comprender, interpretar y acompañar las conductas y el desarrollo de niños con altas capacidades.
+                        </p>
+                        <div class="p-6 bg-cream rounded-2xl border-l-4 border-slateBlue space-y-2">
+                            <h3 class="font-heading font-bold text-slateDark text-base">Nuestra Misión</h3>
+                            <p class="text-sm text-slateText/90">
+                                Capacitar y acompañar a los educadores y comunidades escolares en la identificación e intervención pedagógica, promoviendo estrategias efectivas que atiendan las necesidades cognitivas, emocionales y sociales de cada estudiante.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Values Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="bg-cream p-6 rounded-2xl border border-yellowButter/40 shadow-sm hover:shadow-card-hover transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-yellowButter/30 flex items-center justify-center text-slateDark mb-4">
+                                <i class="fa-solid fa-heart-pulse text-xl"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-slateDark text-lg mb-2">Empatía Conductual</h3>
+                            <p class="text-xs text-slateText leading-relaxed">
+                                Comprendemos las intensidades e inquietudes infantiles desde la contención y el respeto a la neurodiversidad.
+                            </p>
+                        </div>
+
+                        <div class="bg-cream p-6 rounded-2xl border border-mintGreen/40 shadow-sm hover:shadow-card-hover transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-mintGreen/30 flex items-center justify-center text-slateDark mb-4">
+                                <i class="fa-solid fa-book-open-reader text-xl"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-slateDark text-lg mb-2">Rigor Pedagógico</h3>
+                            <p class="text-xs text-slateText leading-relaxed">
+                                Estrategias fundadas en la evidencia científica actual y metodologías didácticas aplicadas al aula.
+                            </p>
+                        </div>
+
+                        <div class="bg-cream p-6 rounded-2xl border border-lavenderSoft/50 shadow-sm hover:shadow-card-hover transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-lavenderSoft/40 flex items-center justify-center text-slateDark mb-4">
+                                <i class="fa-solid fa-people-roof text-xl"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-slateDark text-lg mb-2">Inclusión Real</h3>
+                            <p class="text-xs text-slateText leading-relaxed">
+                                Aulas preparadas para diversificar contenidos y alojar el talento singular sin estigmatizar ni excluir.
+                            </p>
+                        </div>
+
+                        <div class="bg-cream p-6 rounded-2xl border border-slateBlue/30 shadow-sm hover:shadow-card-hover transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-slateBlue/20 flex items-center justify-center text-slateBlue mb-4">
+                                <i class="fa-solid fa-location-dot text-xl"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-slateDark text-lg mb-2">Compromiso Local</h3>
+                            <p class="text-xs text-slateText leading-relaxed">
+                                Trabajo cercano y adaptado al contexto educativo de las escuelas de Posadas y la provincia de Misiones.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CAPACITACIONES Y PROGRAMAS -->
+        <section id="capacitaciones" class="py-20 bg-cream relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-xs font-bold font-heading tracking-widest text-slateBlue uppercase bg-slateBlue/10 px-4 py-1.5 rounded-full inline-block mb-3">
+                        Oferta Formativa
+                    </span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slateDark">
+                        Capacitaciones y Talleres
+                    </h2>
+                    <p class="text-sm sm:text-base text-slateText/80 mt-3">
+                        Cursos, jornadas y espacios de orientación diseñados para docentes, gabinetes psicopedagógicos y familias.
+                    </p>
+                </div>
+
+                <!-- Filter Category Tabs -->
+                <div class="flex flex-wrap justify-center gap-3 mb-12 font-heading font-semibold text-xs sm:text-sm">
+                    <button onclick="filterCourses('todos')" class="filter-btn active bg-slateBlue text-white px-5 py-2.5 rounded-full shadow-sm transition-all" data-category="todos">
+                        Todos los Programas
+                    </button>
+                    <button onclick="filterCourses('docentes')" class="filter-btn bg-white text-slateDark hover:bg-slateBlue/10 px-5 py-2.5 rounded-full shadow-sm transition-all" data-category="docentes">
+                        Para Docentes
+                    </button>
+                    <button onclick="filterCourses('familias')" class="filter-btn bg-white text-slateDark hover:bg-slateBlue/10 px-5 py-2.5 rounded-full shadow-sm transition-all" data-category="familias">
+                        Para Familias
+                    </button>
+                    <button onclick="filterCourses('instituciones')" class="filter-btn bg-white text-slateDark hover:bg-slateBlue/10 px-5 py-2.5 rounded-full shadow-sm transition-all" data-category="instituciones">
+                        Asesoramiento Institucional
+                    </button>
+                </div>
+
+                <!-- Capacitaciones Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="courses-grid">
+                    
+                    <!-- Course Card 1 -->
+                    <div class="course-card docentes bg-white rounded-3xl p-8 border border-slateBlue/15 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-mintGreen/30 text-slateDark text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                                    Docentes
+                                </span>
+                                <span class="text-xs font-semibold text-slateBlue"><i class="fa-regular fa-clock mr-1"></i> 12 Horas</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-slateDark mb-3">
+                                Identificación y Estrategias en el Aula
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slateText leading-relaxed mb-6">
+                                Herramientas prácticas para detectar indicadores de altas capacidades en alumnos y diseñar adecuaciones curriculares enriquecedoras.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-cream flex items-center justify-between">
+                            <span class="text-xs font-medium text-slateDark"><i class="fa-solid fa-laptop-house mr-1 text-slateBlue"></i> Presencial / Virtual</span>
+                            <button onclick="openModal('Identificación y Estrategias en el Aula')" class="bg-yellowButter hover:bg-yellow-300 text-slateDark font-heading font-bold text-xs px-4 py-2 rounded-full transition-all">
+                                Ver Detalle
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Course Card 2 -->
+                    <div class="course-card docentes familias bg-white rounded-3xl p-8 border border-slateBlue/15 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-lavenderSoft/40 text-slateDark text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                                    Conducta & Neurodiversidad
+                                </span>
+                                <span class="text-xs font-semibold text-slateBlue"><i class="fa-regular fa-clock mr-1"></i> 8 Horas</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-slateDark mb-3">
+                                Decodificación Conductual e Intensidades
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slateText leading-relaxed mb-6">
+                                Comprensión de las hipersensibilidades sensoriales y emocionales. Abordaje de la disincronía para un clima de aula armónico.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-cream flex items-center justify-between">
+                            <span class="text-xs font-medium text-slateDark"><i class="fa-solid fa-users mr-1 text-slateBlue"></i> Taller Vivencial</span>
+                            <button onclick="openModal('Decodificación Conductual e Intensidades')" class="bg-yellowButter hover:bg-yellow-300 text-slateDark font-heading font-bold text-xs px-4 py-2 rounded-full transition-all">
+                                Ver Detalle
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Course Card 3 -->
+                    <div class="course-card instituciones bg-white rounded-3xl p-8 border border-slateBlue/15 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-yellowButter/40 text-slateDark text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                                    Instituciones
+                                </span>
+                                <span class="text-xs font-semibold text-slateBlue"><i class="fa-regular fa-clock mr-1"></i> Anual</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-slateDark mb-3">
+                                Asesoramiento y Acompañamiento Institucional
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slateText leading-relaxed mb-6">
+                                Orientación técnica para equipos directivos y gabinetes psicopedagógicos en el desarrollo de protocolos y proyectos inclusivos.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-cream flex items-center justify-between">
+                            <span class="text-xs font-medium text-slateDark"><i class="fa-solid fa-building-columns mr-1 text-slateBlue"></i> In Situ</span>
+                            <button onclick="openModal('Asesoramiento Institucional')" class="bg-yellowButter hover:bg-yellow-300 text-slateDark font-heading font-bold text-xs px-4 py-2 rounded-full transition-all">
+                                Ver Detalle
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN: TESTIMONIOS E IMPACTO -->
+        <section class="py-20 bg-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Metrics Bar -->
+                <div class="bg-slateBlue rounded-3xl p-8 md:p-12 text-white shadow-xl mb-20 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="space-y-1">
+                        <span class="font-heading font-black text-3xl sm:text-4xl text-yellowButter">+45</span>
+                        <p class="text-xs sm:text-sm text-white/90 font-medium">Escuelas Acompañadas</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-heading font-black text-3xl sm:text-4xl text-mintGreen">+1.200</span>
+                        <p class="text-xs sm:text-sm text-white/90 font-medium">Docentes Capacitados</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-heading font-black text-3xl sm:text-4xl text-lavenderSoft">+350</span>
+                        <p class="text-xs sm:text-sm text-white/90 font-medium">Familias Orientadas</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-heading font-black text-3xl sm:text-4xl text-yellowButter">100%</span>
+                        <p class="text-xs sm:text-sm text-white/90 font-medium">Compromiso Educativo</p>
+                    </div>
+                </div>
+
+                <!-- Testimonials -->
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="font-heading font-extrabold text-3xl text-slateDark">
+                        Voces de Nuestra Comunidad
+                    </h2>
+                    <p class="text-sm text-slateText/80 mt-2">
+                        Experiencias de educadores que transformaron sus aulas junto a EDAL.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-cream p-8 rounded-3xl border border-yellowButter/40 flex flex-col justify-between">
+                        <p class="text-xs sm:text-sm text-slateText italic leading-relaxed mb-6">
+                            "La capacitación de EDAL nos dio claridad para entender actitudes en alumnos que antes confundíamos con desinterés. Cambió por completo nuestra mirada en el aula."
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-slateBlue/20 flex items-center justify-center font-bold text-slateBlue text-sm">
+                                MG
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-xs text-slateDark">María Laura G.</h3>
+                                <span class="text-[11px] text-slateText/70">Docente de Nivel Primario — Posadas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-cream p-8 rounded-3xl border border-mintGreen/40 flex flex-col justify-between">
+                        <p class="text-xs sm:text-sm text-slateText italic leading-relaxed mb-6">
+                            "El enfoque empático e integral de EDAL nos permitió crear adecuaciones curriculares efectivas sin aislar a los estudiantes de su grupo de pares."
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-mintGreen/30 flex items-center justify-center font-bold text-slateDark text-sm">
+                                CR
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-xs text-slateDark">Carlos R.</h3>
+                                <span class="text-[11px] text-slateText/70">Directivo Institucional — Misiones</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-cream p-8 rounded-3xl border border-lavenderSoft/50 flex flex-col justify-between">
+                        <p class="text-xs sm:text-sm text-slateText italic leading-relaxed mb-6">
+                            "Brinda respuestas concretas y aplicables sobre el comportamiento infantil. Es una herramienta fundamental para todo equipo pedagógico."
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-lavenderSoft/40 flex items-center justify-center font-bold text-slateDark text-sm">
+                                SM
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-xs text-slateDark">Lic. Sofia M.</h3>
+                                <span class="text-[11px] text-slateText/70">Psicopedagoga Escolar</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CONTACTO & FORMULARIO -->
+        <section id="contacto" class="py-20 bg-cream relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Contact Info Left -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <div>
+                            <span class="text-xs font-bold font-heading tracking-widest text-slateBlue uppercase bg-slateBlue/10 px-4 py-1.5 rounded-full inline-block mb-3">
+                                Inicia la Transformación
+                            </span>
+                            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slateDark leading-tight">
+                                Conversemos sobre tu institución o consulta
+                            </h2>
+                            <p class="text-sm text-slateText/80 mt-4 leading-relaxed">
+                                Estamos listos para diseñar una propuesta formativa a la medida de tu escuela o brindarte asesoramiento personalizado.
+                            </p>
+                        </div>
+
+                        <div class="space-y-6 text-sm font-medium text-slateDark">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-slateBlue text-lg">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-xs text-slateText/70 uppercase">Ubicación</h3>
+                                    <p>Posadas, Misiones, Argentina</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-slateBlue text-lg">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-xs text-slateText/70 uppercase">Correo Electrónico</h3>
+                                    <p>contacto@edal-altascapacidades.org</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-slateBlue text-lg">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-xs text-slateText/70 uppercase">Instagram Oficial</h3>
+                                    <p>@edal.altascapacidades</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Right -->
+                    <div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-3xl shadow-xl border border-slateBlue/10">
+                        <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-xs font-heading font-bold text-slateDark uppercase mb-2">Nombre Completo *</label>
+                                    <input type="text" id="name" required placeholder="Tu nombre" class="w-full px-4 py-3 rounded-xl border border-slateBlue/20 focus:border-slateBlue focus:ring-2 focus:ring-slateBlue/20 outline-none transition-all text-sm">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-heading font-bold text-slateDark uppercase mb-2">Correo Electrónico *</label>
+                                    <input type="email" id="email" required placeholder="tu@email.com" class="w-full px-4 py-3 rounded-xl border border-slateBlue/20 focus:border-slateBlue focus:ring-2 focus:ring-slateBlue/20 outline-none transition-all text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="role" class="block text-xs font-heading font-bold text-slateDark uppercase mb-2">Rol / Perfil</label>
+                                    <select id="role" class="w-full px-4 py-3 rounded-xl border border-slateBlue/20 focus:border-slateBlue focus:ring-2 focus:ring-slateBlue/20 outline-none transition-all text-sm bg-white">
+                                        <option value="docente">Docente / Educador</option>
+                                        <option value="directivo">Directivo / Equipo de Conducción</option>
+                                        <option value="gabinete">Gabinete Psicopedagógico</option>
+                                        <option value="familia">Familia / Tutor</option>
+                                        <option value="otro">Otro</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="institution" class="block text-xs font-heading font-bold text-slateDark uppercase mb-2">Institución / Ciudad</label>
+                                    <input type="text" id="institution" placeholder="Nombre de la escuela o localidad" class="w-full px-4 py-3 rounded-xl border border-slateBlue/20 focus:border-slateBlue focus:ring-2 focus:ring-slateBlue/20 outline-none transition-all text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-heading font-bold text-slateDark uppercase mb-2">Consulta o Mensaje *</label>
+                                <textarea id="message" rows="4" required placeholder="¿En qué podemos acompañar a tu comunidad educativa?" class="w-full px-4 py-3 rounded-xl border border-slateBlue/20 focus:border-slateBlue focus:ring-2 focus:ring-slateBlue/20 outline-none transition-all text-sm resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-slateBlue hover:bg-slate-600 text-white font-heading font-bold py-4 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 text-sm uppercase tracking-wider">
+                                Enviar Consulta
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER (Uso exclusivo de Recurso 3.png con contenedor de contraste) -->
+    <footer class="bg-slateDark text-white pt-16 pb-8 border-t-4 border-yellowButter">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-white/10">
+                
+                <!-- Footer Brand Column -->
+                <div class="md:col-span-5 space-y-4">
+                    <a href="#" class="inline-block focus:outline-none" aria-label="EDAL Inicio">
+                        <img src="Recurso 4.png" alt="EDAL - Educación y Altas Capacidades" class="h-12 sm:h-14 max-h-[55px]">
+                    </a>
+
+                    <p class="text-xs text-white/80 leading-relaxed max-w-sm">
+                        <em>"Miradas que entienden, aulas que potencian."</em><br/>
+                        Organización especializada en la capacitación, orientación e inclusión pedagógica de las Altas Capacidades en Posadas y Misiones.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="md:col-span-3 space-y-3 font-heading text-xs">
+                    <h3 class="font-bold text-yellowButter uppercase tracking-wider mb-2">Navegación</h3>
+                    <ul class="space-y-2 text-white/80">
+                        <li><a href="#home" class="hover:text-mintGreen transition-colors">Inicio</a></li>
+                        <li><a href="#quienes-somos" class="hover:text-mintGreen transition-colors">¿Quiénes Somos?</a></li>
+                        <li><a href="#capacitaciones" class="hover:text-mintGreen transition-colors">Capacitaciones</a></li>
+                        <li><a href="#contacto" class="hover:text-mintGreen transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social & Location -->
+                <div class="md:col-span-4 space-y-3 font-heading text-xs">
+                    <h3 class="font-bold text-yellowButter uppercase tracking-wider mb-2">Redes & Contacto</h3>
+                    <p class="text-white/80"><i class="fa-solid fa-location-dot mr-2 text-mintGreen"></i> Posadas, Misiones, Argentina</p>
+                    <p class="text-white/80"><i class="fa-brands fa-instagram mr-2 text-mintGreen"></i> @edal.altascapacidades</p>
+                    <div class="flex gap-3 pt-2">
+                        <a href="#" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-mintGreen hover:text-slateDark transition-all"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-mintGreen hover:text-slateDark transition-all"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" aria-label="WhatsApp" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-mintGreen hover:text-slateDark transition-all"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 text-center text-[11px] text-white/60">
+                <p>&copy; 2026 EDAL — Educación y Altas Capacidades. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE COURSE REGISTRATION MODAL -->
+    <div id="course-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slateDark/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-8 relative shadow-2xl border border-yellowButter/40 transform scale-95 transition-transform duration-300" id="modal-container">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-slateText/50 hover:text-slateDark text-xl focus:outline-none" aria-label="Cerrar modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="text-[10px] font-bold font-heading uppercase text-slateBlue tracking-widest bg-slateBlue/10 px-3 py-1 rounded-full inline-block mb-3">
+                Inscripción / Consulta de Taller
+            </span>
+            <h3 id="modal-course-title" class="font-heading font-extrabold text-2xl text-slateDark mb-4">
+                Nombre del Taller
+            </h3>
+            
+            <p class="text-xs sm:text-sm text-slateText/80 mb-6 leading-relaxed">
+                Completa tus datos para recibir el programa detallado, costos y próximas fechas disponibles para tu escuela.
+            </p>
+
+            <form onsubmit="handleModalSubmit(event)" class="space-y-4">
+                <div>
+                    <input type="text" required placeholder="Nombre y Apellido *" class="w-full px-4 py-3 rounded-xl border border-slateBlue/20 focus:ring-2 focus:ring-slateBlue/20 outline-none text-xs">
+                </div>
+                <div>
+                    <input type="email" required placeholder="Correo Electrónico *" class="w-full px-4 py-3 rounded-xl border border-slateBlue/20 focus:ring-2 focus:ring-slateBlue/20 outline-none text-xs">
+                </div>
+                <div>
+                    <input type="text" placeholder="Teléfono / WhatsApp" class="w-full px-4 py-3 rounded-xl border border-slateBlue/20 focus:ring-2 focus:ring-slateBlue/20 outline-none text-xs">
+                </div>
+                <button type="submit" class="w-full bg-yellowButter hover:bg-yellow-300 text-slateDark font-heading font-bold py-3 rounded-xl shadow-md transition-all text-xs uppercase tracking-wider">
+                    Solicitar Programa Completo
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Toast Notification System
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            
+            toast.classList.remove('translate-y-32', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-32', 'opacity-0');
+            }, 3500);
+        }
+
+        // Filter Capacitaciones Cards
+        function filterCourses(category) {
+            const cards = document.querySelectorAll('.course-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.classList.add('bg-slateBlue', 'text-white');
+                    btn.classList.remove('bg-white', 'text-slateDark');
+                } else {
+                    btn.classList.remove('bg-slateBlue', 'text-white');
+                    btn.classList.add('bg-white', 'text-slateDark');
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'todos' || card.classList.contains(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Modal Functionality
+        const modal = document.getElementById('course-modal');
+        const modalTitle = document.getElementById('modal-course-title');
+
+        function openModal(title) {
+            modalTitle.textContent = title;
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Form Handlers
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            showToast('¡Gracias! Tu consulta ha sido enviada con éxito.');
+            event.target.reset();
+        }
+
+        function handleModalSubmit(event) {
+            event.preventDefault();
+            closeModal();
+            showToast('¡Solicitud recibida! Te enviaremos la información a la brevedad.');
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
